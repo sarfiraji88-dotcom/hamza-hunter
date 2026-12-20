@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAMZA HUNTER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080713;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:600px;margin:auto}
+.header{text-align:center;padding:25px}
+.logo{font-size:65px;color:#bd5cff}
+h1{color:#c477ff;letter-spacing:3px}
+.card{
+ background:#141222;border:1px solid #40305d;
+ border-radius:18px;padding:20px;margin:18px 0;
+}
+input{
+ width:100%;padding:16px;border-radius:12px;
+ background:#090814;border:1px solid #51416c;
+ color:white;font-size:15px;margin:12px 0;
+}
+button{
+ padding:15px;border:0;border-radius:12px;
+ background:linear-gradient(90deg,#a42cff,#277dff);
+ color:white;font-size:16px;font-weight:bold;
+ width:100%;margin-top:10px;
+}
+.status{color:#ffca40;font-weight:bold}
+.small{color:#aaa;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="header">
+  <div class="logo">👻</div>
+  <h1>HAMZA HUNTER</h1>
+  <p class="small">ROOM MANAGEMENT DASHBOARD</p>
+ </div>
+
+ <div class="card">
+  <h3>SHARECHAT ROOM LINK</h3>
+  <input id="room" type="url"
+  placeholder="Paste your ShareChat Room Link">
+  <button onclick="connect()">CONNECT</button>
+ </div>
+
+ <div class="card">
+  <h3>CONNECTION STATUS</h3>
+  <h2 class="status" id="status">NOT CONNECTED</h2>
+  <p class="small" id="message">
+  No verified ShareChat integration configured.
+  </p>
+  <hr>
+  <p>ROOM: <span id="roomid">—</span></p>
+  <p>VOICE AUDIO: Not available</p>
+ </div>
+
+ <div class="card">
+  <h3>ADMIN SETUP</h3>
+  <p class="small">
+  Owner authentication and secure backend setup
+  are required before admin access can be enabled.
+  </p>
+  <p class="status">SETUP PENDING</p>
+ </div>
+
+ <p class="small" style="text-align:center">
+ DESIGNED BY HAMZA HUNTER
+ </p>
+</div>
+
+<script>
+function connect(){
+ const link=document.getElementById("room").value.trim();
+ const status=document.getElementById("status");
+ const message=document.getElementById("message");
+ const roomid=document.getElementById("roomid");
+
+ if(!link){
+  alert("Please enter a room link");
+  return;
+ }
+
+ if(!/^https:\/\/(www\.)?sharechat\.com\//i.test(link)){
+  alert("Please enter a valid ShareChat link");
+  return;
+ }
+
+ status.textContent="NOT CONNECTED";
+ message.textContent=
+ "Link entered. Real ShareChat authorization is not configured.";
+ roomid.textContent="Pending verification";
+}
+</script>
+</body>
+</html>
